@@ -5,18 +5,18 @@
 The application contains two pages, the main page which contains the game board, and the high scores page.
 Main page is similar to Qt application’s main view;
 
-![WP main page](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/SL_MainPage.png)&nbsp;
-![Qt main view](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/Qt_MainView.png)
+![WP main page](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/SL_MainPage.png)&nbsp;
+![Qt main view](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/Qt_MainView.png)
 
 Graphics from the Qt application were used as-is. The Qt application is designed for a bit lower resolution (640x360), but the existing images scaled nicely on the 800x480 screen, though the cell background was resized to improve performance. The statistics and buttons on the bottom of the screen differ a bit. The Silverlight application is not a full screen application, and vertically stacked statistics didn’t fit nicely on the page when the system tray on top of the page and the application bar buttons are visible,
 so the statistics are stacked horizontally side-by-side. Silverlight application has no Options or Exit buttons. Exit button is not really needed at all, since the device buttons (Back, Start and Search) must exist on all WP 7 devices. Only Metro UI style new game and high scores buttons exist in application bar menu. Qt application used a separate options menu view for these;
 
-![Qt options](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/Qt_Options.png)
+![Qt options](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/Qt_Options.png)
 
 The high scores are listed on a separate page while Qt's listview pops up on top of the main view;
 
-![WP highscores](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/SL_Highscores.2.png)&nbsp;
-![Qt highscores](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/Qt_Highscores.png)
+![WP highscores](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/SL_Highscores.2.png)&nbsp;
+![Qt highscores](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/Qt_Highscores.png)
 
 Silverlight application contains two additions; scrollable Top 20 list, and the number of moves made to solve the puzzle is included.
 
@@ -24,7 +24,7 @@ When starting the application a splashscreen is displayed. With Qt the splashscr
 
 With Silverlight this is easy and no coding is needed. When you create a new Silverlight project, a `splashscreenimage.jpg` file is added to the project, and when the application is launched, the splash screen is displayed and will remain displayed until the navigation to the first page is complete. Just replace the `splashscreen.jpg` with suitable one.
 
-![WP splash screen](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/SL_Splashscreen.png)
+![WP splash screen](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/SL_Splashscreen.png)
 
 ## Generating new puzzles ##
 
@@ -59,8 +59,8 @@ The animation is defined very similarly in `WaitNote.qml`;
 
 The animations look exactly the same on both applications, but on device the Silverlight animation ran much smoother;
 
-![WP wait note](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/SL_Waitnote.png)&nbsp;
-![Qt wait note](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/Qt_Waitnote.2.png)
+![WP wait note](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/SL_Waitnote.png)&nbsp;
+![Qt wait note](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/Qt_Waitnote.2.png)
 
 The `WaitNote` is created in xaml but is hidden. The generation of a puzzle would block the UI thread and the animation would not show up at all, so a new thread is created for the puzzle generation;
 
@@ -127,7 +127,7 @@ The same problem was solved with a `WorkerScript` on Qt application;
 
 The `gameLogic.js` in Qt application contains the code for puzzle generation, and the code needed to check player’s actions (placing a number on the board). The `JavaScript` code was easy to port to C#, since it contains just elemental arithmetic and logic with integer arrays. For example;
 
-`JavaScript`;
+JavaScript:
 
 ```js
 	/*
@@ -154,7 +154,7 @@ The `gameLogic.js` in Qt application contains the code for puzzle generation, an
 	}
 ```
 
-C#;
+C#:
 
 ```c#
 	/// <summary>
@@ -234,8 +234,8 @@ When the cell is touched, an instance of `NumberSelection` control is created an
 The number pad on Qt application is made of a `GridView` containing Rectangles with Text on them. The same
 approach works with Silverlight, Grid with Rectangles and `TextBlocks` on them;
 
-![WP number pad](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/SL_Numberpad.png)&nbsp;
-![Qt number pad](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/Qt_Numberpad.2.png)
+![WP number pad](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/SL_Numberpad.png)&nbsp;
+![Qt number pad](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/Qt_Numberpad.2.png)
 
 Qt application used pop-up transitions in all views, while the Silverlight application uses fade in/out animations. It is possible to do a similar pop-up animation with Silverlight by using a transform animation, but it was a bit jerky, fade animation was better looking. The visual difference is minor, since the animation needed to be short (~0.3s) with the number selection dialog.
 
@@ -249,7 +249,7 @@ Qt application used pop-up transitions in all views, while the Silverlight appli
 			easing.overshoot: 1.8
 		}
 	}
-```css
+```
 
 ```xml
 	<Storyboard x:Name="fadeInAnimation">
@@ -380,8 +380,8 @@ The application supports both, portrait and landscape modes. This was implemente
 	}
 ```
 
-![WP landscape](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/SL_Landscape.png)&nbsp;
-![Qt landscape](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/porting/Qt_Landscape.png)
+![WP landscape](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/SL_Landscape.png)&nbsp;
+![Qt landscape](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/porting/Qt_Landscape.png)
 
 The layout of the `HighScores` page was so simple, that it didn't need a handler for the orientation
 events - the layout defined in xaml worked ok in both orientations.
