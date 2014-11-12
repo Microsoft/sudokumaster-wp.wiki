@@ -1,6 +1,6 @@
 Sudokumaster is a Sudoku mobile game developed with Silverlight for Windows Phone devices. The game is a logic-based, combinatorial number-placement puzzle with nine 3x3 grids each containing all the digits from 1 to 9. In the beginning only some of the numbers are placed in the grids and the player needs to figure out the correct positions for the missing numbers. 
 
-![Screenshot](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/ScreenShot.png)
+![Screenshot](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/ScreenShot.png)
 
 ## Instructions ##
 
@@ -18,7 +18,7 @@ The game ends when all the cells are filled, and player's name is queried if a n
 
 ## Implementation notes ##
 
-See also [the porting story](https://github.com/nokia-developer/sudokumaster-wp/wiki/Porting).
+See also [the porting story](https://github.com/Microsoft/sudokumaster-wp/wiki/Porting).
 
 ### Starting a new game ###
 
@@ -33,7 +33,7 @@ When the application starts, the board grid of `MainPage` is populated with Cell
 			...
 		});
 	}).Start();
-```c#
+```
 
 A spinning circle animation is displayed while the puzzle is being generated. This is achieved with a transform animation in `WaitNote.xaml`;
 
@@ -208,7 +208,7 @@ using `BinaryWriter` when the application is deactivated. The game state is rest
 
 The application consists of the following classes. Not all classes appear in this diagram but these are the ones important for understanding the structure of the application. 
 
-![Class diagram](https://github.com/nokia-developer/sudokumaster-wp/raw/master/doc/ClassDiagram.png)
+![Class diagram](https://github.com/Microsoft/sudokumaster-wp/raw/master/doc/ClassDiagram.png)
 
 * `MainPage`: Main page of the application, the game view.
 * `Highscores`: Highscores (or top times) page. Contains a list of 20 best times/moves.
