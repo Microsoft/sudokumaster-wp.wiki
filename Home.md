@@ -22,7 +22,7 @@ See also [the porting story](https://github.com/Microsoft/sudokumaster-wp/wiki/P
 
 ### Starting a new game ###
 
-When the application starts, the board grid of `MainPage` is populated with Cells in the  MainPage.CreateGrid` method, and the array of Cells is passed to `GameLogic`. `GameLogic.GeneratePuzzle` creates a random Sudoku board and assigns numbers to the Cells when a new game is started. The puzzle is generated in another thread to prevent it from blocking the UI thread;
+When the application starts, the board grid of `MainPage` is populated with Cells in the `MainPage.CreateGrid` method, and the array of Cells is passed to `GameLogic`. `GameLogic.GeneratePuzzle` creates a random Sudoku board and assigns numbers to the Cells when a new game is started. The puzzle is generated in another thread to prevent it from blocking the UI thread;
 
 ```c#
 	new Thread(() =>
